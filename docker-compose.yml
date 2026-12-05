@@ -1,0 +1,13 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:slim-faststart
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: ChangeMe123          # admin password (local demo only)
+      APP_USER: rag
+      APP_USER_PASSWORD: RagPass123
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      retries: 30
